@@ -1,121 +1,37 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Utica Cemetery Archive</title>
+    <title>Explore the Cemetery Map | Utica Cemetery</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
 
     <style>
-        body { margin:0; font-family: Georgia, serif; background:#111; }
-        #map { height:100vh; width:100%; }
-
-        /* SEARCH CONTAINER */
-        #searchContainer {
-            position:absolute;
-            top:10px;
-            left:50%;
-            transform:translateX(-50%);
-            z-index:1000;
-            width:95%;
-            max-width:750px;
-        }
-
-        #searchToggle {
-            background:rgba(20,20,20,0.95);
-            color:white;
-            padding:8px;
-            border-radius:6px;
-            cursor:pointer;
-            text-align:center;
-        }
-
-        #searchPanel {
-            display:none;
-            background:rgba(20,20,20,0.95);
-            padding:10px;
-            margin-top:5px;
-            border-radius:6px;
-            flex-wrap:wrap;
-            gap:6px;
-        }
-
-        #searchPanel input {
-            padding:6px;
-            border:none;
-            border-radius:4px;
-            width:120px;
-        }
-
-        #searchPanel button {
-            padding:6px 10px;
-            border:none;
-            border-radius:4px;
-            cursor:pointer;
-        }
-
-        #noResults {
-            position:absolute;
-            top:120px;
-            left:50%;
-            transform:translateX(-50%);
-            background:rgba(120,0,0,0.95);
-            color:white;
-            padding:8px 14px;
-            border-radius:4px;
-            display:none;
-            z-index:1000;
-        }
-
-        .archive-popup { font-size:15px; line-height:1.4; }
-        .person-card { margin-bottom:10px; }
-        .divider { border-top:1px solid #ccc; margin:8px 0; }
-        .stone-photo { width:100%; margin-top:8px; border-radius:4px; cursor:pointer; }
-
-        /* FULLSCREEN IMAGE */
-        #photoOverlay {
-            display:none;
-            position:fixed;
-            z-index:2000;
-            top:0;
-            left:0;
-            width:100%;
-            height:100%;
-            background:rgba(0,0,0,0.92);
-            justify-content:center;
-            align-items:center;
-        }
-
-        #photoContent {
-            position:relative;
-            max-width:95%;
-            max-height:95%;
-            text-align:center;
-            color:white;
-        }
-
-        #overlayImage {
-            max-width:100%;
-            max-height:80vh;
-            border-radius:6px;
-        }
-
-        #overlayCaption {
-            margin-top:12px;
-            font-size:18px;
-        }
-
-        #closeOverlay {
-            position:absolute;
-            top:-10px;
-            right:-10px;
-            font-size:32px;
-            cursor:pointer;
-        }
+:root{--green:#17351f;--gold:#b18a32;--cream:#fff8e6;--paper:#f8efd8}*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Georgia,serif;background:var(--paper);color:var(--green)}
+.map-header{height:76px;padding:8px clamp(12px,3vw,32px);display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(90deg,#f8efd8,#fff9e9 50%,#f8efd8);border-bottom:4px double var(--gold);position:relative;z-index:1100}
+.back-link{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid var(--gold);border-radius:28px;background:#fff9e9;color:var(--green);font-weight:bold;text-decoration:none;white-space:nowrap;box-shadow:0 2px 5px #0002}.back-link:hover{background:#efe2c3}
+.map-brand{text-align:center;min-width:0}.map-brand h1{margin:0;font-size:clamp(1.25rem,3vw,2rem);line-height:1.05;color:var(--green)}.map-brand p{margin:3px 0 0;color:#78602d;font-style:italic;font-size:.95rem}.header-spacer{width:125px;flex:none}
+#map{height:calc(100% - 76px);width:100%;background:#d8d0b8}
+#searchContainer{position:absolute;top:90px;left:50%;transform:translateX(-50%);z-index:1000;width:min(94%,750px)}
+#searchToggle{background:rgba(255,248,230,.97);color:var(--green);padding:12px 16px;border:2px solid var(--gold);border-radius:24px;cursor:pointer;text-align:center;font-weight:bold;box-shadow:0 2px 9px #0003}
+#searchPanel{display:none;background:rgba(255,248,230,.98);padding:12px;margin-top:7px;border:1px solid var(--gold);border-radius:14px;flex-wrap:wrap;gap:8px;box-shadow:0 3px 12px #0003}
+#searchPanel input{flex:1 1 135px;min-width:0;padding:11px 10px;border:1px solid #cbb77f;border-radius:8px;background:#fffdf6;color:var(--green);font:16px Georgia,serif}
+#searchPanel button{padding:10px 16px;border:1px solid var(--gold);border-radius:8px;background:var(--green);color:var(--cream);font:bold 15px Georgia,serif;cursor:pointer}
+#noResults{position:absolute;top:165px;left:50%;transform:translateX(-50%);background:#fff3dc;color:#7b241d;padding:10px 16px;border:1px solid #b18a32;border-radius:10px;display:none;z-index:1000;box-shadow:0 2px 8px #0003}
+.archive-popup{font-size:15px;line-height:1.5;color:#17271a}.person-card{margin-bottom:10px}.divider{border-top:1px solid #d8c99e;margin:8px 0}.stone-photo{width:100%;margin-top:8px;border-radius:6px;cursor:pointer}
+.grave-marker{width:26px;height:30px;display:flex;align-items:center;justify-content:center;background:#17351f;border:2px solid #d8b75b;border-radius:13px 13px 5px 5px;box-shadow:0 2px 5px #0007}.grave-marker svg{width:17px;height:21px;display:block}
+.leaflet-popup-content-wrapper{background:#fff8e6;border:1px solid var(--gold);border-radius:10px}.leaflet-popup-tip{background:#fff8e6}.leaflet-popup-content{margin:12px 14px}
+#photoOverlay{display:none;position:fixed;z-index:2000;inset:0;width:100%;height:100%;background:rgba(0,0,0,.92);justify-content:center;align-items:center;padding:16px}
+#photoContent{position:relative;max-width:95%;max-height:95%;text-align:center;color:white}#overlayImage{max-width:100%;max-height:80vh;border-radius:6px}#overlayCaption{margin-top:12px;font-size:18px}#closeOverlay{position:absolute;top:-10px;right:-10px;font-size:32px;cursor:pointer}
+@media(max-width:640px){.map-header{height:68px;padding:7px 9px;gap:7px}.back-link{padding:9px 10px;font-size:14px;gap:4px}.map-brand h1{font-size:1.18rem}.map-brand p{font-size:.82rem}.header-spacer{width:84px}#map{height:calc(100% - 68px)}#searchContainer{top:80px;width:calc(100% - 20px)}#searchToggle{padding:11px 14px}#searchPanel{gap:7px;padding:9px}#searchPanel input{flex:1 1 calc(50% - 7px);font-size:16px}#searchPanel button{flex:1 1 100%;min-height:42px}#noResults{top:145px;width:max-content;max-width:90%;text-align:center}.grave-marker{width:24px;height:28px}}
     </style>
 </head>
 <body>
+<header class="map-header">
+<a class="back-link" href="index.html">← <span>Back to Home</span></a>
+<div class="map-brand"><h1>Utica Cemetery</h1><p>Interactive Burial Map</p></div><div class="header-spacer" aria-hidden="true"></div>
+</header>
 
 <div id="searchContainer">
     <div id="searchToggle">Search ▾</div>
@@ -287,13 +203,12 @@ fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vS0fmOFHETJvNAEhdzwc_kaN2
 
     Object.values(stones).forEach(stone => {
 
-        const marker = L.circleMarker([stone.lat, stone.lng], {
-            radius:4,
-            fillColor:"#fff",
-            color:"#000",
-            weight:1,
-            fillOpacity:0.95
-        }).addTo(map);
+        const graveIcon = L.divIcon({
+            className: "",
+            html: '<div class="grave-marker" aria-label="Grave location"><svg viewBox="0 0 24 28" fill="none" stroke="#fff8e6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 25V10a8 8 0 0 1 16 0v15z"/><path d="M8 14h8M12 11v6"/></svg></div>',
+            iconSize: [26,30], iconAnchor: [13,27], popupAnchor: [0,-25]
+        });
+        const marker = L.marker([stone.lat, stone.lng], {icon:graveIcon}).addTo(map);
 
         allMarkers.push(marker);
 
