@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
 
     <style>
 :root{--green:#17351f;--gold:#b18a32;--cream:#fff8e6;--paper:#f8efd8}*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Georgia,serif;background:var(--paper);color:var(--green)}
@@ -59,20 +61,28 @@
 </div>
 
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
 <script>
 
 /* MAP INIT */
-const map = L.map('map', { maxZoom:19, minZoom:16 })
+const map = L.map('map', { maxZoom:21, minZoom:16 })
 .setView([39.736500, -93.636222], 18);
 
 L.tileLayer(
 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-{ attribution:'Tiles © Esri', maxZoom:19 }
+{ attribution:'Tiles © Esri', maxZoom:21, maxNativeZoom:19 }
 ).addTo(map);
 
 let markerIndex = [];
 let allMarkers = [];
+const clusterGroup = L.markerClusterGroup({
+    showCoverageOnHover:false,
+    spiderfyOnMaxZoom:true,
+    zoomToBoundsOnClick:true,
+    maxClusterRadius:38,
+    animate:true
+}).addTo(map);
 
 /* COLLAPSE TOGGLE */
 const toggle = document.getElementById("searchToggle");
@@ -113,7 +123,7 @@ function runSearch() {
     const birth = document.getElementById("birthSearch").value;
     const death = document.getElementById("deathSearch").value;
 
-    allMarkers.forEach(m => map.removeLayer(m));
+    clusterGroup.clearLayers();
 
     let matches = [];
 
@@ -139,10 +149,10 @@ function runSearch() {
 
     document.getElementById("noResults").style.display = "none";
 
-    matches.forEach(m => map.addLayer(m));
+    clusterGroup.addLayers(matches);
 
     if (matches.length === 1) {
-        map.setView(matches[0].getLatLng(), 19);
+        map.setView(matches[0].getLatLng(), 21);
         matches[0].openPopup();
     } else if (matches.length > 1) {
         const group = new L.featureGroup(matches);
@@ -162,7 +172,8 @@ document.getElementById("clearBtn").onclick = function() {
     .forEach(id => document.getElementById(id).value = "");
 
     document.getElementById("noResults").style.display = "none";
-    allMarkers.forEach(m => map.addLayer(m));
+    clusterGroup.clearLayers();
+    clusterGroup.addLayers(allMarkers);
 };
 
 /* LOAD GOOGLE SHEET */
@@ -208,9 +219,10 @@ fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vS0fmOFHETJvNAEhdzwc_kaN2
             html: '<div class="grave-marker" aria-label="Grave location"><svg viewBox="0 0 24 28" fill="none" stroke="#fff8e6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 25V10a8 8 0 0 1 16 0v15z"/><path d="M8 14h8M12 11v6"/></svg></div>',
             iconSize: [26,30], iconAnchor: [13,27], popupAnchor: [0,-25]
         });
-        const marker = L.marker([stone.lat, stone.lng], {icon:graveIcon}).addTo(map);
+        const marker = L.marker([stone.lat, stone.lng], {icon:graveIcon});
 
         allMarkers.push(marker);
+        clusterGroup.addLayer(marker);
 
         let popup = `<div class="archive-popup">`;
 
