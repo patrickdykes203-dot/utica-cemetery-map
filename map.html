@@ -176,21 +176,45 @@ document.getElementById("clearBtn").onclick = function() {
     clusterGroup.addLayers(allMarkers);
 };
 
+/* CSV PARSER: supports quoted fields and commas inside inscriptions/notes. */
+function parseCSV(text) {
+    const rows = [];
+    let row = [], field = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+        const c = text[i], next = text[i + 1];
+        if (c === '"' && quoted && next === '"') { field += '"'; i++; }
+        else if (c === '"') quoted = !quoted;
+        else if (c === ',' && !quoted) { row.push(field); field = ""; }
+        else if ((c === '\n' || c === '\r') && !quoted) {
+            if (c === '\r' && next === '\n') i++;
+            row.push(field);
+            if (row.some(value => value.trim())) rows.push(row);
+            row = []; field = "";
+        } else field += c;
+    }
+    row.push(field);
+    if (row.some(value => value.trim())) rows.push(row);
+    return rows;
+}
+
 /* LOAD GOOGLE SHEET */
 fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vS0fmOFHETJvNAEhdzwc_kaN2pk76rkVZ78f8woDAo2pHGo0bzZcgoPyQHQc2mo72_hTxDHihkW3KoS/pub?output=csv')
-.then(res => res.text())
+.then(res => {
+    if (!res.ok) throw new Error('Could not load cemetery records');
+    return res.text();
+})
 .then(csv => {
 
-    const lines = csv.trim().split('\n');
-    const headers = lines[0].split(',');
+    const rows = parseCSV(csv);
+    if (!rows.length) throw new Error('The cemetery record sheet is empty');
+    const headers = rows.shift().map(value => value.trim());
     const getIndex = name => headers.indexOf(name);
 
     const stones = {};
 
-    for (let i=1; i<lines.length; i++) {
+    for (let i=0; i<rows.length; i++) {
 
-        if (!lines[i].trim()) continue;
-        const cols = lines[i].split(',');
+        const cols = rows[i];
 
         const id = cols[getIndex("StoneID")];
         const lat = parseFloat(cols[getIndex("Latitude")]);
@@ -262,6 +286,12 @@ fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vS0fmOFHETJvNAEhdzwc_kaN2
 
     });
 
+})
+.catch(error => {
+    console.error(error);
+    const notice = document.getElementById("noResults");
+    notice.textContent = "Cemetery records could not be loaded. Please try again later.";
+    notice.style.display = "block";
 });
 
 </script>
