@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17351f">
+<meta name="description" content="Explore the history and burial records of Utica Cemetery in Utica, Missouri.">
+<title>Utica Cemetery | Utica, Missouri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#17351f;--green2:#284b2d;--gold:#b18a32;--cream:#fff8e6;--ink:#17271a;--paper:#f8efd8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:"Cormorant Garamond",Georgia,serif}
+.site-header{position:relative;min-height:132px;padding:12px 5vw 10px;background:linear-gradient(90deg,#f8efd8,#fff9e9 50%,#f8efd8);border-bottom:5px double var(--gold);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.brand{position:relative;z-index:1}.brand h1{margin:0;color:#102c19;font-family:"Playfair Display",Georgia,serif;font-size:clamp(2.5rem,7vw,5.3rem);font-weight:700;line-height:.95;letter-spacing:.015em;text-transform:uppercase}.brand p{margin:5px 0 0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(1.35rem,3vw,2.4rem);line-height:1}
+.flourish{display:none}
+.hero{position:relative;min-height:690px;display:flex;align-items:flex-end;justify-content:center;padding:0 5vw 34px;background:#526747 url("photos/IMG_9268.jpeg") center 44%/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,25,13,.02) 15%,rgba(8,20,10,.08) 48%,rgba(8,20,10,.44) 100%)}
+.mobile-hero-photo{display:none}.hero-content{position:relative;z-index:1;width:min(100%,1080px);display:flex;flex-direction:column;align-items:center;gap:22px}
+.searchbar{width:min(100%,1060px);display:flex;min-height:78px;background:var(--cream);border:3px solid #d6bd78;border-radius:50px;box-shadow:0 3px 12px #0005;overflow:hidden}
+.search-icon{width:90px;display:grid;place-items:center;color:#172e1c;flex:none}.search-icon svg{width:45px;height:45px}
+.searchbar input{min-width:0;flex:1;border:0;outline:0;background:transparent;padding:12px 18px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.1rem,2.6vw,2rem);font-style:italic;color:var(--ink)}
+.searchbar button,.map-cta{border:0;background:linear-gradient(#365b31,#17371e);color:#fff9e8;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.15rem,2.4vw,1.8rem);cursor:pointer}
+.searchbar button{padding:0 42px;border-left:2px solid #d0b66d}.searchbar button:hover,.map-cta:hover{background:linear-gradient(#426b3b,#244a2a)}
+.map-cta{display:flex;align-items:center;justify-content:center;gap:24px;min-width:min(690px,90%);min-height:86px;padding:10px 34px;border:4px solid #d7c58e;border-radius:60px;box-shadow:0 3px 12px #0005;text-decoration:none}.map-cta svg{width:48px;height:58px;flex:none}.map-cta .arrow{font-size:2.4rem}
+.results{display:none;width:min(100%,1000px);max-height:300px;overflow:auto;background:#fff9e9;border:2px solid var(--gold);border-radius:14px;box-shadow:0 8px 24px #0005;padding:12px;color:var(--ink)}.results.show{display:block}.result-item{padding:10px 12px;border-bottom:1px solid #d9cba8}.result-item:last-child{border:0}.result-item strong{font-size:1.25rem}.result-item small{display:block;font-size:1rem}.result-item a{color:#234b2b}
+.welcome{position:relative;text-align:center;padding:30px 5vw 24px;background:radial-gradient(ellipse at center,#fff9e9 0%,#f7ecd0 78%);border-bottom:4px double var(--gold)}
+.rule{display:flex;align-items:center;justify-content:center;gap:18px;max-width:1050px;margin:0 auto 8px;color:#4c673a}.rule:before,.rule:after{content:"";height:2px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}.rule:after{transform:scaleX(-1)}.rule span{font-size:2.5rem;line-height:1}
+.welcome h2{margin:0 0 4px;color:#17351f;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.8rem,4.3vw,3rem);font-style:italic;font-weight:600}.welcome p{max-width:940px;margin:0 auto;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.1rem,2.6vw,1.8rem);line-height:1.25}
+.bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(90deg,#1b3a22,#294a2d);border-top:3px solid #c9aa57;position:sticky;bottom:0;z-index:20;box-shadow:0 -4px 15px #0002}.bottom-nav a{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff9e8;text-decoration:none;border-right:2px solid #c9aa57;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1rem,2.4vw,1.7rem)}.bottom-nav a:last-child{border:0}.bottom-nav a:hover{background:#365d38}.bottom-nav svg{width:54px;height:54px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+footer{text-align:center;padding:14px;background:#f5ead0;color:#4d583f;font-size:1rem}
+@media(max-height:500px) and (max-width:950px){.hero{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}.mobile-hero-photo{display:block;width:100%;max-width:760px;height:auto;max-height:42vh;object-fit:contain;margin:0 auto 12px;flex:none}.hero-content{width:100%;flex:0 0 auto}.hero{min-height:0;padding:0 14px 20px;background:none}.hero:before{display:none}.mobile-hero-photo{display:block;width:min(100%,760px);max-height:48vh;object-fit:contain;margin:0 auto 16px}.hero-content{gap:12px}}
+@media(max-width:640px){.hero{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}.mobile-hero-photo{display:block;width:100%;max-width:100%;height:auto;max-height:52vh;object-fit:contain;margin:0 0 16px;flex:none}.hero-content{width:100%;flex:0 0 auto}.site-header{min-height:112px;padding:12px 3vw}.flourish{opacity:.55;width:58px}.flourish.left{left:-12px}.flourish.right{right:-12px}.brand h1{font-size:clamp(2.05rem,10vw,3.2rem)}.brand p{font-size:1.35rem}.hero{min-height:0;padding:0 14px 24px;background:none}.hero:before{display:none}.mobile-hero-photo{display:block;width:calc(100% + 28px);height:auto;max-height:none;object-fit:contain;margin:0 -14px 20px}.hero-content{gap:14px}.searchbar{min-height:62px;border-width:2px}.search-icon{width:52px}.search-icon svg{width:32px;height:32px}.searchbar input{padding:8px 4px;font-size:1.02rem}.searchbar button{padding:0 16px;font-size:1.05rem}.map-cta{min-width:94%;min-height:70px;gap:12px;padding:8px 16px;font-size:1.15rem}.map-cta svg{width:36px;height:44px}.map-cta .arrow{font-size:1.8rem}.welcome{padding:22px 15px 18px}.welcome h2{font-size:1.75rem}.welcome p{font-size:1.12rem}.wide-break{display:none}.bottom-nav a{min-height:82px;font-size:1rem}.bottom-nav svg{width:39px;height:39px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <span class="flourish left" aria-hidden="true"></span><span class="flourish right" aria-hidden="true"></span>
+ <div class="brand"><h1>Utica Cemetery</h1><p>Utica, Missouri</p></div>
+</header>
+<main>
+<section class="hero" aria-label="Utica Cemetery entrance monument">
+ <img class="mobile-hero-photo" src="photos/IMG_9268.jpeg" alt="Utica Cemetery entrance sign">
+ <div class="hero-content">
+  <form class="searchbar" id="homeSearch" role="search">
+   <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4"><circle cx="20" cy="20" r="14"/><path d="m31 31 12 12"/></svg></span>
+   <input id="personSearch" type="search" placeholder="Search for someone buried here..." aria-label="Search cemetery burial records">
+   <button type="submit">Search</button>
+  </form>
+  <div class="results" id="searchResults" aria-live="polite"></div>
+  <a class="map-cta" href="map.html"><svg viewBox="0 0 48 60" fill="currentColor" aria-hidden="true"><path d="M24 1C11.8 1 2 10.7 2 22.8c0 15.2 22 36.2 22 36.2s22-21 22-36.2C46 10.7 36.2 1 24 1Zm0 31.2a9.6 9.6 0 1 1 0-19.2 9.6 9.6 0 0 1 0 19.2Z"/></svg><span>Explore Cemetery Map</span><span class="arrow">›</span></a>
+ </div>
+</section>
+<section class="welcome">
+ <div class="rule"><span aria-hidden="true">❧</span></div>
+ <h2>Welcome to the Utica Cemetery Website.</h2>
+ <p>Explore our interactive map, search for loved ones,<br class="wide-break"> and discover the history of those laid to rest in Utica, Missouri.</p>
+</section>
+</main>
+<nav class="bottom-nav" aria-label="Main navigation">
+ <a href="index.html"><svg viewBox="0 0 48 48"><path d="m4 22 20-17 20 17M10 19v23h28V19M19 42V28h10v14"/></svg><span>Home</span></a>
+ <a href="map.html"><svg viewBox="0 0 48 48"><path d="m4 10 13-6 14 6 13-6v34l-13 6-14-6-13 6zM17 4v34M31 10v34"/></svg><span>Map</span></a>
+ <a href="#homeSearch" onclick="document.getElementById('personSearch').focus()"><svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="15"/><path d="m31 31 13 13"/></svg><span>Search</span></a>
+ <a href="map.html"><svg viewBox="0 0 48 48"><path d="M8 39h32M12 35h24V17H12zM18 17V9h12v8M24 4v13M19 10h10M24 22v9M19.5 26.5h9"/></svg><span>Burials</span></a>
+</nav>
+<footer>Utica Cemetery · Utica, Missouri · Established 1850</footer>
+<script>
+const CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vS0fmOFHETJvNAEhdzwc_kaN2pk76rkVZ78f8woDAo2pHGo0bzZcgoPyQHQc2mo72_hTxDHihkW3KoS/pub?output=csv';
+function parseCSV(text){const rows=[];let row=[],field='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'&&quoted&&n==='"'){field+='"';i++}else if(c==='"'){quoted=!quoted}else if(c===','&&!quoted){row.push(field);field=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&n==='\n')i++;row.push(field);if(row.some(v=>v.trim()))rows.push(row);row=[];field=''}else field+=c}row.push(field);if(row.some(v=>v.trim()))rows.push(row);return rows}
+let burialRecords=[];
+fetch(CSV_URL).then(r=>{if(!r.ok)throw new Error('Could not load records');return r.text()}).then(csv=>{const rows=parseCSV(csv),heads=rows.shift().map(v=>v.trim());burialRecords=rows.map(row=>Object.fromEntries(heads.map((h,i)=>[h,(row[i]||'').trim()])))}).catch(()=>{document.getElementById('searchResults').innerHTML='<p>Burial records are temporarily unavailable. Please try the cemetery map.</p>'});
+document.getElementById('homeSearch').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('personSearch').value.trim().toLowerCase(),box=document.getElementById('searchResults');box.classList.add('show');if(!q){box.innerHTML='<p>Enter a first or last name to search the burial records.</p>';return}if(!burialRecords.length){box.innerHTML='<p>Records are still loading. Please try again in a moment.</p>';return}const found=burialRecords.filter(p=>[p.FirstName,p.LastName,p.StoneID,p.BirthDate,p.DeathDate].some(v=>(v||'').toLowerCase().includes(q))).slice(0,30);if(!found.length){box.innerHTML='<p>No burial records matched “'+escapeHTML(q)+'”. Try another spelling or use the map.</p>';return}box.innerHTML='<strong>'+found.length+' matching record'+(found.length===1?'':'s')+'</strong>'+found.map(p=>'<div class="result-item"><strong>'+escapeHTML(((p.FirstName||'')+' '+(p.LastName||'')).trim()||'Name not recorded')+'</strong><small>'+((p.BirthDate||'')?'Born: '+escapeHTML(p.BirthDate)+' ':'')+((p.DeathDate||'')?'Died: '+escapeHTML(p.DeathDate):'')+' · Stone '+escapeHTML(p.StoneID||'')+'</small><a href="map.html">Open cemetery map</a></div>').join('')});function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body>
+</html>
