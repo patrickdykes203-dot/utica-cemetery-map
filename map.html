@@ -33,7 +33,7 @@
 <header class="map-header">
 <a class="back-link" href="index.html">← <span>Home</span></a>
 <div class="map-brand"><h1>Utica Cemetery</h1><p>Interactive Map</p></div>
-<a class="directory-link" href="burials.html">Burial Directory →</a>
+<a class="directory-link" href="burials.html">Burials →</a>
 </header>
 
 <div id="searchContainer">
@@ -272,7 +272,7 @@ fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vS0fmOFHETJvNAEhdzwc_kaN2
                     <strong>${p.name}</strong><br>
                     ${p.birth ? "Born: "+p.birth+"<br>" : ""}
                     ${p.death ? "Died: "+p.death+"<br>" : ""}
-                    <a class="directory-profile-link" href="${directoryProfileUrl(stone.id, p)}">View directory profile →</a>
+                    <a class="directory-profile-link" href="${directoryProfileUrl(stone.id, p)}">View profile →</a>
                 </div>
             `;
 
