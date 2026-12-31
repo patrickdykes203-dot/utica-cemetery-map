@@ -12,8 +12,8 @@
     <style>
 :root{--green:#17351f;--gold:#b18a32;--cream:#fff8e6;--paper:#f8efd8}*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Georgia,serif;background:var(--paper);color:var(--green)}
 .map-header{height:76px;padding:8px clamp(12px,3vw,32px);display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(90deg,#f8efd8,#fff9e9 50%,#f8efd8);border-bottom:4px double var(--gold);position:relative;z-index:1100}
-.back-link{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid var(--gold);border-radius:28px;background:#fff9e9;color:var(--green);font-weight:bold;text-decoration:none;white-space:nowrap;box-shadow:0 2px 5px #0002}.back-link:hover{background:#efe2c3}
-.map-brand{text-align:center;min-width:0}.map-brand h1{margin:0;font-size:clamp(1.25rem,3vw,2rem);line-height:1.05;color:var(--green)}.map-brand p{margin:3px 0 0;color:#78602d;font-style:italic;font-size:.95rem}.header-spacer{width:125px;flex:none}
+.back-link,.directory-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;border:1px solid var(--gold);border-radius:28px;background:#fff9e9;color:var(--green);font-weight:bold;text-decoration:none;white-space:nowrap;box-shadow:0 2px 5px #0002}.back-link:hover,.directory-link:hover{background:#efe2c3}
+.map-brand{text-align:center;min-width:0}.map-brand h1{margin:0;font-size:clamp(1.25rem,3vw,2rem);line-height:1.05;color:var(--green)}.map-brand p{margin:3px 0 0;color:#78602d;font-style:italic;font-size:.95rem}.directory-link{font-size:14px}
 #map{height:calc(100% - 76px);width:100%;background:#d8d0b8}
 #searchContainer{position:absolute;top:90px;left:50%;transform:translateX(-50%);z-index:1000;width:min(94%,750px)}
 #searchToggle{background:rgba(255,248,230,.97);color:var(--green);padding:12px 16px;border:2px solid var(--gold);border-radius:24px;cursor:pointer;text-align:center;font-weight:bold;box-shadow:0 2px 9px #0003}
@@ -26,13 +26,14 @@
 .leaflet-popup-content-wrapper{background:#fff8e6;border:1px solid var(--gold);border-radius:10px}.leaflet-popup-tip{background:#fff8e6}.leaflet-popup-content{margin:12px 14px}
 #photoOverlay{display:none;position:fixed;z-index:2000;inset:0;width:100%;height:100%;background:rgba(0,0,0,.92);justify-content:center;align-items:center;padding:16px}
 #photoContent{position:relative;max-width:95%;max-height:95%;text-align:center;color:white}#overlayImage{max-width:100%;max-height:80vh;border-radius:6px}#overlayCaption{margin-top:12px;font-size:18px}#closeOverlay{position:absolute;top:-10px;right:-10px;font-size:32px;cursor:pointer}
-@media(max-width:640px){.leaflet-top.leaflet-left{top:auto;bottom:18px}.map-header{height:68px;padding:7px 9px;gap:7px}.back-link{padding:9px 10px;font-size:14px;gap:4px}.map-brand h1{font-size:1.18rem}.map-brand p{font-size:.82rem}.header-spacer{width:84px}#map{height:calc(100% - 68px)}#searchContainer{top:80px;width:calc(100% - 20px)}#searchToggle{padding:11px 14px}#searchPanel{gap:7px;padding:9px}#searchPanel input{flex:1 1 calc(50% - 7px);font-size:16px}#searchPanel button{flex:1 1 100%;min-height:42px}#noResults{top:145px;width:max-content;max-width:90%;text-align:center}.grave-marker{width:24px;height:28px}}
+@media(max-width:640px){.leaflet-top.leaflet-left{top:auto;bottom:18px}.map-header{height:68px;padding:7px 9px;gap:7px}.back-link,.directory-link{padding:8px 9px;font-size:12px;gap:3px}.map-brand h1{font-size:1.08rem}.map-brand p{font-size:.78rem}#map{height:calc(100% - 68px)}#searchContainer{top:80px;width:calc(100% - 20px)}#searchToggle{padding:11px 14px}#searchPanel{gap:7px;padding:9px}#searchPanel input{flex:1 1 calc(50% - 7px);font-size:16px}#searchPanel button{flex:1 1 100%;min-height:42px}#noResults{top:145px;width:max-content;max-width:90%;text-align:center}.grave-marker{width:24px;height:28px}}
     </style>
 </head>
 <body>
 <header class="map-header">
-<a class="back-link" href="index.html">← <span>Back to Home</span></a>
-<div class="map-brand"><h1>Utica Cemetery</h1><p>Interactive Map</p></div><div class="header-spacer" aria-hidden="true"></div>
+<a class="back-link" href="index.html">← <span>Home</span></a>
+<div class="map-brand"><h1>Utica Cemetery</h1><p>Interactive Map</p></div>
+<a class="directory-link" href="burials.html">Burial Directory →</a>
 </header>
 
 <div id="searchContainer">
